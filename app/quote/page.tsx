@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import CallEmailButtons from '@/components/CallEmailButtons'
 import QuoteForm from '@/components/QuoteForm'
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function QuotePage() {
                 Tell us how to reach you and we&apos;ll call or text you back to ask about your home and
                 give you an exact price. Serving Denver, Aurora and the surrounding metro.
               </p>
+              <CallEmailButtons className="mb-8" />
               <ul className="space-y-2.5 text-white text-base md:text-lg text-left max-w-md mx-auto lg:mx-0 mb-8">
                 {[
                   'Standard, deep, move-in/out, commercial & post-construction',
