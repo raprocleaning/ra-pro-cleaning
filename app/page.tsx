@@ -5,6 +5,7 @@ import CleaningChecklist from '@/components/CleaningChecklist'
 import WhyChooseUs from '@/components/WhyChooseUs'
 import BeforeAfter from '@/components/BeforeAfter'
 import Reviews from '@/components/Reviews'
+import MeetHouda from '@/components/MeetHouda'
 import GallerySection from '@/components/GallerySection'
 import HowItWorks from '@/components/HowItWorks'
 import CTABand from '@/components/CTABand'
@@ -33,6 +34,7 @@ export default function Home() {
       {/* Reviews come straight after the hero: social proof is the first
           thing a visitor from an ad or a search sees. */}
       <Reviews />
+      <MeetHouda />
 
       {/* About / Intro */}
       <section className="py-20 bg-[#E6F7F5]">
