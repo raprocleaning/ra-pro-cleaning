@@ -296,7 +296,7 @@ export async function submitLead(body: LeadBody, payment?: PaymentInfo): Promise
       email: cleanEmail,
       service: service || propertyType,
       sqft: sqft || squareFootage,
-      frequency: frequency || 'One-Time',
+      frequency: frequency || (service === 'Recurring Cleaning' ? 'Recurring' : 'One-Time'),
       // The booking form sends null for a quote-on-request job.
       price: price ?? undefined,
       extras,
@@ -311,9 +311,9 @@ export async function submitLead(body: LeadBody, payment?: PaymentInfo): Promise
       smsMarketingOptIn: !!smsMarketingOptIn,
       // Shapes the customer's copy: a confirmed slot reads differently from a
       // general enquiry, and a phone-quoted job must not claim a total.
-      // A quote-form day is only a wish until the office calls back, so the
+      // A quote-form or contact-form day is only a wish until the office calls back, so the
       // customer is thanked for a request, not told a booking is confirmed.
-      hasSlot: bodySource !== 'quote-form' && !!(preferredDate || (bookingDate && bookingTime)),
+      hasSlot: bodySource !== 'quote-form' && bodySource !== 'contact-form' && !!(preferredDate || (bookingDate && bookingTime)),
       hasPrice: !!price && !quoteOnRequest,
       depositPaid: payment?.deposit,
       balanceDue: payment?.balanceDue,
