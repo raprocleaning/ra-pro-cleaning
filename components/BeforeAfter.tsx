@@ -2,24 +2,22 @@
 import { useState, useRef, useCallback } from 'react'
 import Image from 'next/image'
 
+// Each picture already has its BEFORE and AFTER labels.
 const slides = [
   {
-    label: 'Move-Out Magic',
-    src: '/gallery/fridge-before-after.jpg',
-    desc: 'Tenant move-out — full property restored to rental-ready condition',
-    tag: 'Move-Out',
+    label: 'Kitchen Sink',
+    src: '/gallery/before-after-sink%201.jpg',
+    desc: 'Leaves and grime cleared, scrubbed back to a shine',
   },
   {
-    label: 'Kitchen Deep Clean',
-    src: '/gallery/kitchen-1.jpg',
-    desc: 'Complete kitchen degreasing — oven, stovetop, cabinets, and floors',
-    tag: 'Kitchen',
+    label: 'Kitchen Cabinets',
+    src: '/gallery/before-after-cabinets.jpg',
+    desc: 'Built-up grease and dirt wiped off the doors and trim',
   },
   {
-    label: 'Airbnb Turnover',
-    src: '/gallery/fridge-before-after.jpg',
-    desc: 'Fast professional turnover between guests, ready for 5-star guest reviews',
-    tag: 'Airbnb',
+    label: 'Ceiling Fan',
+    src: '/gallery/before-after-fan.jpg',
+    desc: 'Thick dust removed from the blades, motor and lights',
   },
 ]
 
@@ -77,13 +75,8 @@ export default function BeforeAfter() {
               {slides.map((slide) => (
                 <div key={slide.label} className="min-w-full">
                   <div className="group border border-[#B2DFDB] overflow-hidden bg-white shadow-sm hover:shadow-lg transition-shadow duration-300">
-                    {/* Tag */}
-                    <div className="absolute top-4 left-4 z-10 bg-[#00A896] text-white text-xs font-bold tracking-widest uppercase px-3 py-1.5">
-                      {slide.tag}
-                    </div>
-
                     {/* Image */}
-                    <div className="relative aspect-[16/9]">
+                    <div className="relative aspect-[1412/875]">
                       <Image
                         src={slide.src}
                         alt={`${slide.label} before and after cleaning`}
@@ -91,20 +84,6 @@ export default function BeforeAfter() {
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, 896px"
                       />
-                      {/* Before / After labels */}
-                      <div className="absolute inset-0 flex">
-                        <div className="flex-1 flex items-end p-5">
-                          <span className="bg-[#0F2240]/80 text-white text-xs font-bold tracking-widest uppercase px-3 py-1.5 backdrop-blur-sm">
-                            Before
-                          </span>
-                        </div>
-                        <div className="w-px bg-white/50" />
-                        <div className="flex-1 flex items-end justify-end p-5">
-                          <span className="bg-[#00A896]/90 text-white text-xs font-bold tracking-widest uppercase px-3 py-1.5 backdrop-blur-sm">
-                            After
-                          </span>
-                        </div>
-                      </div>
                     </div>
 
                     {/* Caption */}
