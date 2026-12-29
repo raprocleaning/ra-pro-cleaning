@@ -47,7 +47,7 @@ export default function Home() {
             <p className="text-[#4A6583] text-lg leading-relaxed">
               R A Pro Cleaning Services LLC brings Denver and Aurora homeowners and businesses a premium
               cleaning experience built on trust, attention to detail, and exceptional results.
-              Rated 4.9★ across 49 Google reviews, with a team of fully licensed and insured professionals,
+              Rated 4.9★ across 51 Google reviews, with a team of fully licensed and insured professionals,
               we deliver the kind of clean that makes you proud of your space.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
@@ -89,7 +89,7 @@ export default function Home() {
       <CTABand
         eyebrow="Denver & Aurora"
         heading="Get Your Free Quote In 60 Seconds"
-        subheading="Licensed, insured, and rated 4.9 across 49 Google reviews. Leave your details and we'll call or text you back."
+        subheading="Licensed, insured, and rated 4.9 across 51 Google reviews. Leave your details and we'll call or text you back."
         variant="navy"
       />
 
