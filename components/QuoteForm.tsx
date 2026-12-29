@@ -3,6 +3,7 @@ import { useState, FormEvent } from 'react'
 import { trackEvent, trackLead } from '@/lib/analytics'
 import { getAttribution } from '@/lib/attribution'
 import { HONEYPOT_FIELD } from '@/lib/spamCheck'
+import { goToThankYou } from '@/lib/thankYou'
 import { SQFT_OPTIONS } from '@/lib/pricing'
 
 /** What the visitor picks under "Type of cleaning". */
@@ -89,6 +90,7 @@ export default function QuoteForm({
         trackEvent('quote_form_submit', { form_placement: placement, service })
         trackLead('quote_form', { form_placement: placement, service })
         setStatus('success')
+        goToThankYou()
       } else {
         setStatus('error')
       }
