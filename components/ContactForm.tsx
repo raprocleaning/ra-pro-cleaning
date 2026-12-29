@@ -4,6 +4,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 import { trackEvent, trackLead } from '@/lib/analytics'
 import { getAttribution } from '@/lib/attribution'
 import { HONEYPOT_FIELD } from '@/lib/spamCheck'
+import { goToThankYou } from '@/lib/thankYou'
 
 interface FormData {
   fullName: string
@@ -63,6 +64,7 @@ const ContactForm = () => {
         trackEvent('quote_form_submit', leadDetails)
         trackLead('quote_form', leadDetails)
         setStatus('success')
+        goToThankYou()
         setFormData({ fullName: '', email: '', phone: '', service: '', zipCode: '', squareFootage: '', message: '', smsOptIn: false, smsMarketingOptIn: false })
       } else {
         setStatus('error')

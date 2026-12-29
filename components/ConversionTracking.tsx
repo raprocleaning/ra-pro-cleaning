@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { trackEvent, trackLead } from '@/lib/analytics'
 import { captureAttribution } from '@/lib/attribution'
+import { captureAdClick } from '@/lib/thankYou'
 
 export default function ConversionTracking() {
   const pathname = usePathname()
@@ -11,6 +12,7 @@ export default function ConversionTracking() {
   // First page of the visit wins, so this is a no-op after the landing view.
   useEffect(() => {
     captureAttribution()
+    captureAdClick()
   }, [pathname])
 
   useEffect(() => {
