@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import VirtualAssistant from '@/components/VirtualAssistant'
 import GhlChatWidget from '@/components/GhlChatWidget'
 import ConversionTracking from '@/components/ConversionTracking'
+import HideOnThankYou from '@/components/HideOnThankYou'
 import { SITE_OPEN_GRAPH } from '@/lib/openGraph'
 
 const GA_ID = 'G-50JSSQ15K6'
@@ -123,9 +124,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <Navigation />
         {children}
-        <Footer />
-        <VirtualAssistant />
-        <GhlChatWidget />
+        <HideOnThankYou>
+          <Footer />
+          <VirtualAssistant />
+          <GhlChatWidget />
+        </HideOnThankYou>
         <ConversionTracking />
       </body>
     </html>
