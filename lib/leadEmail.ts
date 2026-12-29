@@ -15,8 +15,8 @@
 
 import nodemailer, { type Transporter } from 'nodemailer'
 
-/** Where lead notifications go when nothing overrides it. */
-const DEFAULT_RECIPIENTS = 'pamela@raprocleaningservices.com'
+/** Always sent every quote request. LEAD_NOTIFY_TO adds people to this list. */
+const OFFICE_RECIPIENTS = ['ra@raprocleaningservices.com', 'pamela@raprocleaningservices.com']
 
 /** cPanel serves the domain's mail, so the mail host follows the domain. */
 const DEFAULT_HOST = 'mail.raprocleaningservices.com'
@@ -64,10 +64,11 @@ export type EmailResult = { sent: boolean; error: string }
 
 /** Addresses the notification is sent to, in configuration order. */
 export function notifyRecipients(): string[] {
-  return (process.env.LEAD_NOTIFY_TO || DEFAULT_RECIPIENTS)
+  const extra = (process.env.LEAD_NOTIFY_TO || '')
     .split(',')
-    .map((address) => address.trim())
+    .map((address) => address.trim().toLowerCase())
     .filter(Boolean)
+  return [...new Set([...OFFICE_RECIPIENTS, ...extra])]
 }
 
 const text = (value: unknown): string =>
