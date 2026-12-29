@@ -28,7 +28,7 @@ export default function ThankYouPage() {
               (720) 677-8799
             </a>{' '}
             or email{' '}
-            <a href="mailto:ra@raprocleaningservices.com" className="font-semibold text-[#00A896] hover:underline break-words">
+            <a href="mailto:ra@raprocleaningservices.com,pamela@raprocleaningservices.com" className="font-semibold text-[#00A896] hover:underline break-words">
               ra@raprocleaningservices.com
             </a>
           </p>
