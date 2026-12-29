@@ -94,7 +94,7 @@ const HowItWorks = () => {
               href="/quote"
               className="inline-flex items-center gap-2 bg-[#0F2240] text-white font-semibold px-8 py-4 hover:bg-[#00A896] transition-colors duration-300"
             >
-              Start Now — Book in 60 Seconds
+              Get a Free Quote
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
