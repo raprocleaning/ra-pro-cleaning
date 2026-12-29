@@ -6,6 +6,12 @@ import { getAttribution } from '@/lib/attribution'
 import { HONEYPOT_FIELD } from '@/lib/spamCheck'
 import { goToThankYou } from '@/lib/thankYou'
 
+/** Today in the visitor's own time zone, as YYYY-MM-DD for the date picker's minimum. */
+const todayIso = () => {
+  const d = new Date()
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+}
+
 interface FormData {
   fullName: string
   email: string
@@ -13,6 +19,7 @@ interface FormData {
   service: string
   zipCode: string
   squareFootage: string
+  preferredDate: string
   message: string
   smsOptIn: boolean
   smsMarketingOptIn: boolean
@@ -27,6 +34,7 @@ const ContactForm = () => {
     service: '',
     zipCode: '',
     squareFootage: '',
+    preferredDate: '',
     message: '',
     smsOptIn: false,
     smsMarketingOptIn: false,
@@ -54,7 +62,7 @@ const ContactForm = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, [HONEYPOT_FIELD]: trapValue, attribution: getAttribution() }),
+        body: JSON.stringify({ ...formData, source: 'contact-form', [HONEYPOT_FIELD]: trapValue, attribution: getAttribution() }),
       })
       if (res.ok) {
         const leadDetails = {
@@ -65,7 +73,7 @@ const ContactForm = () => {
         trackLead('quote_form', leadDetails)
         setStatus('success')
         goToThankYou()
-        setFormData({ fullName: '', email: '', phone: '', service: '', zipCode: '', squareFootage: '', message: '', smsOptIn: false, smsMarketingOptIn: false })
+        setFormData({ fullName: '', email: '', phone: '', service: '', zipCode: '', squareFootage: '', preferredDate: '', message: '', smsOptIn: false, smsMarketingOptIn: false })
       } else {
         setStatus('error')
       }
@@ -202,14 +210,14 @@ const ContactForm = () => {
                   />
                 </div>
 
-                {/* Phone (optional, enables SMS opt-in) */}
+                {/* Phone (required: the office calls or texts back with the price) */}
                 <div>
                   <label className="block text-xs font-semibold text-[#0F2240] tracking-wider uppercase mb-2">
-                    Phone <span className="text-[#4A6583] normal-case font-normal tracking-normal">(optional — required for SMS updates)</span>
+                    Phone <span className="text-[#00A896]">*</span>
                   </label>
                   <input
                     type="tel" name="phone" value={formData.phone} onChange={handleChange}
-                    placeholder="(720) 555-0123"
+                    required placeholder="(720) 555-0123"
                     autoComplete="tel"
                     className="w-full border border-[#B2DFDB] bg-white px-4 py-3 text-sm text-[#0F2240] placeholder-[#4A6583]/40 focus:outline-none focus:border-[#00A896] transition-colors"
                   />
@@ -225,6 +233,7 @@ const ContactForm = () => {
                     className="w-full border border-[#B2DFDB] bg-white px-4 py-3 text-sm text-[#0F2240] focus:outline-none focus:border-[#00A896] transition-colors appearance-none"
                   >
                     <option value="">Select a service...</option>
+                    <option value="Recurring Cleaning">Recurring Cleaning (weekly / biweekly / monthly)</option>
                     <option value="Standard Cleaning">Standard Cleaning</option>
                     <option value="Deep Cleaning">Deep Cleaning</option>
                     <option value="House Cleaning">House Cleaning</option>
@@ -234,6 +243,20 @@ const ContactForm = () => {
                     <option value="Post-Construction Cleaning">Post-Construction Cleaning</option>
                     <option value="Other">Other</option>
                   </select>
+                </div>
+
+                {/* Preferred day */}
+                <div>
+                  <label htmlFor="contactPreferredDate" className="block text-xs font-semibold text-[#0F2240] tracking-wider uppercase mb-2">
+                    Preferred Cleaning Day <span className="text-[#00A896]">*</span>
+                  </label>
+                  <input
+                    type="date" name="preferredDate" id="contactPreferredDate" value={formData.preferredDate}
+                    // Set in the browser, not at build time, so the earliest pickable day is today.
+                    onFocus={(e) => { e.currentTarget.min = todayIso() }}
+                    onChange={handleChange} required
+                    className="w-full border border-[#B2DFDB] bg-white px-4 py-3 text-sm text-[#0F2240] focus:outline-none focus:border-[#00A896] transition-colors"
+                  />
                 </div>
 
                 {/* Zip + Sq Ft */}
