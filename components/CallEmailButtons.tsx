@@ -20,6 +20,9 @@ export default function CallEmailButtons({ className = '' }: { className?: strin
         </a>
       </div>
       <p className="mt-2.5 text-center text-sm text-white">Phones open 9 AM to 5 PM, every day</p>
+      <p className="mt-3 text-center text-base font-bold text-white">
+        Not happy? Tell us within 24 hours and we&apos;ll come back and fix it free.
+      </p>
     </div>
   )
 }
