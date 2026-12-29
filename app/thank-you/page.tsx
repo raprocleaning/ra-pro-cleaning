@@ -26,6 +26,10 @@ export default function ThankYouPage() {
             Need us sooner? Call{' '}
             <a href="tel:+17206778799" className="font-semibold text-[#00A896] hover:underline">
               (720) 677-8799
+            </a>{' '}
+            or email{' '}
+            <a href="mailto:ra@raprocleaningservices.com" className="font-semibold text-[#00A896] hover:underline break-words">
+              ra@raprocleaningservices.com
             </a>
           </p>
         </div>

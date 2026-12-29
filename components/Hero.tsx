@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import CallEmailButtons from '@/components/CallEmailButtons'
 import QuoteForm from '@/components/QuoteForm'
 
 const Hero = () => {
@@ -89,6 +90,8 @@ const Hero = () => {
                 >
                   Spotless Results On YOUR Schedule!
                 </p>
+
+                <CallEmailButtons className="mb-7" />
 
                 {/* Why us, in four lines */}
                 <ul
