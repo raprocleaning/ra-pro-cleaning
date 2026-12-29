@@ -1,24 +1,37 @@
 'use client'
 import { useState } from 'react'
 
+// Word for word from Google. Shorten only by cutting, and mark a cut with "…".
 const reviews = [
+  {
+    name: 'Kendra Forman',
+    initials: 'KF',
+    rating: 5,
+    text: "I can't say enough good things about this cleaning company! She does an absolutely amazing job every time and has incredible attention to detail. No corner is overlooked, and she consistently leaves our home looking spotless. …",
+  },
+  {
+    name: 'Alli Ahern',
+    initials: 'AA',
+    rating: 5,
+    text: "We have had a few different people clean our home in the past but Houda is by far the best. Every cleaning leaves our house spotless and looks as if it has been deep cleaned. She is very reasonably priced and always on time. We look forward to our regular cleanings!",
+  },
+  {
+    name: 'Ilisabeth Culkin',
+    initials: 'IC',
+    rating: 5,
+    text: "Houda and Demonica did an amazing job on the apartment, it was absolutely spotless and felt so much better! I honestly can't thank them enough for the hard work they put in to make my new home clean. Definitely will recommend them to others!",
+  },
   {
     name: 'Kelli Ramona',
     initials: 'KR',
     rating: 5,
-    text: "Houda and her team did an AMAZING job deep cleaning our family home. We have 3 boys and needless to say, our house needed help! They cleaned every nook and cranny. Professional, friendly, positive and an absolute pleasure to work with. Highly recommend!",
+    text: "Houda and her team did an AMAZING job deep cleaning our family home. We have 3 boys and needless to say, our house need help! Houda and her crew cleaned every nook and cranny. They were professional, friendly, positive and an absolute pleasure to work with!!! …",
   },
   {
-    name: 'Angela Csargo',
-    initials: 'AC',
+    name: 'Jayna Butler',
+    initials: 'JB',
     rating: 5,
-    text: "Houda is the best cleaning lady I've ever had. She is detailed, precise, and has a high level of integrity. She is someone you can count on for a service that will exceed your expectations. I am so blessed she was referred to me.",
-  },
-  {
-    name: 'Josh Hamilton',
-    initials: 'JH',
-    rating: 5,
-    text: "We have been working with Houda for over a year now. She does an exceptional job going above and beyond! Our home always looks incredible after each visit. Highly recommend to anyone.",
+    text: "I cannot speak highly enough about Houda! To say that she is fantastic and trustworthy would be an understatement - she is reliable, friendly, punctual, detail oriented, and all around awesome. I always know my home is in good hands with her. …",
   },
   {
     name: 'Regan Dean',
@@ -27,22 +40,64 @@ const reviews = [
     text: "Highly recommend RA Pros! After maintenance work in our home, they were able to come in quickly and leave everything spotless and ready for future renters. Fast response time, friendly team, easy scheduling, and truly top-quality work.",
   },
   {
+    name: 'Jennifer Winterfeld',
+    initials: 'JW',
+    rating: 5,
+    text: "Houda and her team are reliable, easy to schedule and leave my house sparkling. I've used Houda for several years and I'm always satisfied.",
+  },
+  {
+    name: 'Helen England',
+    initials: 'HE',
+    rating: 5,
+    text: "They did such an amazing job!!!! Moved into a 3 bed 1 bath home and had them come day after move in for a deep clean. The attention to detail and getting every spot you could think of happened with this team!! Could not recommend them enough!",
+  },
+  {
+    name: 'Angela Csargo',
+    initials: 'AC',
+    rating: 5,
+    text: "Houda- is the best cleaning lady ever had. She is detailed - precise- and high level of integrity. …",
+  },
+  {
+    name: 'Aditi Misra',
+    initials: 'AM',
+    rating: 5,
+    text: "Houda and her team is just awesome. She has cleaned for me for the last almost 3 years and it's perfect everytime!",
+  },
+  {
     name: 'Jeannie Smitheram',
     initials: 'JS',
     rating: 5,
-    text: "She and her staff were very professional and got the entire house cleaned spotlessly. She even cleaned the windows and all the baseboards — details most cleaners skip entirely. Outstanding service.",
+    text: "… She and her staff were very professional and got the entire house cleaned. She even cleaned the windows and all the baseboards and the window tracks. When they were done cleaning house was sparkling!!! …",
+  },
+  {
+    name: 'Charlotte Crouch',
+    initials: 'CC',
+    rating: 5,
+    text: "Huda and her employees are efficient and so detail oriented and the pricing is fair. My house is always sparkling when they leave! Additionally they clean our office space and our space has never looked better.",
+  },
+  {
+    name: 'Michael Stumpp',
+    initials: 'MS',
+    rating: 5,
+    text: "Houda and her team did an amazing job with my move out cleaning. If I wasn't moving I would use them on a regular bases.",
+  },
+  {
+    name: 'Josh Hamilton',
+    initials: 'JH',
+    rating: 5,
+    text: "We have been working with Houda for over a year now. She does an exceptional job going above and beyond! Thank you Houda for all you do!",
   },
   {
     name: 'Melanie Wheeler',
     initials: 'MW',
     rating: 5,
-    text: "My new purchase was horrific with junk, dirt, grime, and trash. The team was professional and incredibly detailed. An overall great experience. Highly recommend.",
+    text: "My new purchase was horrific with junk, dirt, grime, and trash. Professional and detailed. An overall great experience . Highly recommend.",
   },
   {
     name: 'Mack Limon',
     initials: 'ML',
     rating: 5,
-    text: "She's professional, affordable, and reliable. Her team did so good — I'd definitely recommend RA Pro Cleaning to anyone looking for a trustworthy cleaning service.",
+    text: "She's professional, she's affordable, she's reliable. I had a woman and a young male and they did so good I'd definitely recommend",
   },
   {
     name: 'Leah Stallone',
@@ -79,7 +134,7 @@ const Reviews = () => {
               ))}
             </div>
             <p className="text-[#4A6583] text-base">
-              <span className="font-bold text-[#0F2240]">4.9★</span> from 49 Verified Google Reviews
+              <span className="font-bold text-[#0F2240]">4.9★</span> from 51 Verified Google Reviews
             </p>
           </div>
         </div>
@@ -107,7 +162,10 @@ const Reviews = () => {
           onTouchStart={() => setHovered(true)}
           onTouchEnd={() => setHovered(false)}
         >
-          <div className={`reviews-marquee${paused ? ' is-paused' : ''}`}>
+          <div
+            className={`reviews-marquee${paused ? ' is-paused' : ''}`}
+            style={{ animationDuration: `${reviews.length * 9}s` }}
+          >
             {[0, 1].map((copy) =>
               reviews.map((review) => (
                 <div key={`${copy}-${review.name}`} className="pr-5 md:pr-6" aria-hidden={copy === 1 || undefined}>
@@ -156,6 +214,14 @@ const Reviews = () => {
 
         {/* CTA */}
           <div className="text-center mt-12">
+            <a
+              href="https://www.google.com/maps?cid=14924979722088807305"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block mb-6 text-sm font-semibold text-[#007A6C] underline hover:text-[#0F2240]"
+            >
+              See all our reviews on Google
+            </a>
             <p className="text-[#4A6583] text-sm mb-4">Join satisfied homeowners across Denver and Aurora</p>
             <a
               href="/quote"
