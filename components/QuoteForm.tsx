@@ -8,6 +8,7 @@ import { SQFT_OPTIONS } from '@/lib/pricing'
 
 /** What the visitor picks under "Type of cleaning". */
 const CLEANING_TYPES = [
+  'Recurring Cleaning',
   'Standard Cleaning',
   'Deep Cleaning',
   'Move In/Out Cleaning',
@@ -178,7 +179,9 @@ export default function QuoteForm({
               >
                 <option value="" disabled>Type of Cleaning</option>
                 {CLEANING_TYPES.map((t) => (
-                  <option key={t} value={t}>{t}</option>
+                  <option key={t} value={t}>
+                    {t === 'Recurring Cleaning' ? 'Recurring Cleaning (weekly / biweekly / monthly)' : t}
+                  </option>
                 ))}
               </select>
             </label>
