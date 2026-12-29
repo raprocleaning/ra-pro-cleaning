@@ -20,6 +20,21 @@ const faqs = [
       'Yes. R A Pro Cleaning Services is licensed and insured, helping protect your home and belongings while our team is working in your space.',
   },
   {
+    question: 'Are your cleaners background-checked?',
+    answer:
+      'Yes. Our cleaners are background-checked, so you can feel safe having us in your home.',
+  },
+  {
+    question: 'Do you bring your own supplies?',
+    answer:
+      'Yes. We bring our own cleaning supplies, so you do not need to buy anything. If you would like us to use a certain product, just tell us before your cleaning.',
+  },
+  {
+    question: 'Will I get the same cleaner each time?',
+    answer:
+      'Yes. Regular clients get the same cleaner each time, so they know your home and how you like things done.',
+  },
+  {
     question: 'What if I have specific preferences or allergies?',
     answer:
       'We customize every clean to your individual needs. Simply let us know about any allergies, preferred products, areas of focus, or things to avoid when you book. We use pet-friendly and eco-friendly products upon request.',
@@ -27,7 +42,7 @@ const faqs = [
   {
     question: 'How do I book a cleaning?',
     answer:
-      'Booking is quick and easy — you can schedule online in just 60 seconds at raprocleaningservices.com/contact, or you can call or text us at 720-677-8799. We\'ll confirm your appointment and send a reminder before your scheduled clean.',
+      'Call or text us at (720) 677-8799, email ra@raprocleaningservices.com, or fill out the free quote form on this website. We will give you a price and confirm your cleaning day with you.',
   },
   {
     question: "What's your cancellation policy?",
@@ -112,7 +127,6 @@ const FAQ = () => {
             <div className="space-y-4">
               <ContactActions
                 className="flex flex-col items-start gap-4"
-                bookLabel="Book a Clean"
                 primaryClassName="inline-flex items-center gap-2 bg-[#00A896] text-white font-semibold px-6 py-3 hover:bg-[#007A6C] transition-colors"
                 secondaryClassName="flex items-center gap-2 text-[#0F2240] font-medium hover:text-[#00A896] transition-colors"
               />
