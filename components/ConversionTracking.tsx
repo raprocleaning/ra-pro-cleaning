@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { trackEvent, trackLead } from '@/lib/analytics'
 import { captureAttribution } from '@/lib/attribution'
+import { countAdTap } from '@/lib/adTap'
 import { captureAdClick } from '@/lib/thankYou'
 
 export default function ConversionTracking() {
@@ -36,6 +37,7 @@ export default function ConversionTracking() {
       if (!link) return
 
       const href = link.getAttribute('href') || ''
+      countAdTap(href)
       if (href.startsWith('tel:')) {
         trackEvent('phone_call_click', { phone_number: '720-677-8799' })
         trackLead('phone_call')
