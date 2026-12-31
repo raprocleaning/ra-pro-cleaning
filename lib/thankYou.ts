@@ -20,6 +20,15 @@ export function captureAdClick(): void {
   }
 }
 
+/** The ad click id for this visit, if the visitor came from the ChatGPT ad. */
+export function getAdClick(): string | null {
+  try {
+    return window.sessionStorage.getItem(CLICK_KEY)
+  } catch {
+    return null
+  }
+}
+
 /** A full page load on purpose: it wipes what the visitor typed from memory. */
 export function goToThankYou(): void {
   let query = ''
